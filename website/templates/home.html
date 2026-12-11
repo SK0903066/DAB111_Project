@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <div class="hero-text">
+    <h1>Palmer Penguins Database</h1>
+    <p class="lead">This website shows body measurements of penguins from three islands in
+    Antarctica (Palmer Archipelago). The records are stored in a SQLite database. You can look at
+    all the data, search it by any column, or add a new penguin.</p>
+    <p>
+      <a class="btn" href="{{ url_for('data') }}">View and search data</a>
+      <a class="btn" href="{{ url_for('add') }}">Add a record</a>
+    </p>
+  </div>
+  <img class="hero-img" src="{{ url_for('static', filename='images/hero.jpg') }}"
+       alt="Penguin colonies on rocks in front of an Antarctic glacier">
+</div>
+
+<div class="boxes">
+  <div class="box"><span class="number">{{ total }}</span> Penguins</div>
+  <div class="box"><span class="number">{{ species_count }}</span> Species</div>
+  <div class="box"><span class="number">{{ island_count }}</span> Islands</div>
+  <div class="box"><span class="number">{{ years["first"] }} - {{ years["last"] }}</span> Years</div>
+</div>
+
+<h2>Meet the species</h2>
+<div class="cards">
+  {% for r in species_rows %}
+  <div class="card">
+    <div class="card-img">
+      <img src="{{ url_for('static', filename='images/' + images[r['species']]) }}"
+           alt="{{ r['species'] }} penguin">
+    </div>
+    <h3>{{ r["species"] }}</h3>
+    <p>{{ r["n"] }} penguins</p>
+    <p>Average body mass: {{ r["avg_mass"]|int }} g</p>
+    <p>Average flipper length: {{ r["avg_flipper"]|int }} mm</p>
+    <a href="{{ url_for('data', column='species', value=r['species']) }}">See these records</a>
+  </div>
+  {% endfor %}
+</div>
+
+<h2>Average body mass by species</h2>
+<div class="chart">
+  {% for r in species_rows %}
+  <div class="bar-row">
+    <span class="bar-label">{{ r["species"] }}</span>
+    <div class="bar-track">
+      <div class="bar" style="width: {{ (r['avg_mass'] / max_mass * 100)|int }}%">{{ r["avg_mass"]|int }} g</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h2>Photo gallery</h2>
+<div class="gallery">
+  <figure>
+    <img src="{{ url_for('static', filename='images/gallery_swimming.jpg') }}" alt="Gentoo penguin swimming">
+    <figcaption>A Gentoo penguin swimming</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ url_for('static', filename='images/gallery_colony.jpg') }}" alt="Gentoo penguins in a colony">
+    <figcaption>Gentoo penguins in a colony</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ url_for('static', filename='images/gallery_pair.jpg') }}" alt="Two Gentoo penguins on snow">
+    <figcaption>Two Gentoo penguins on snow</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ url_for('static', filename='images/gallery_seal.jpg') }}" alt="Penguin and a fur seal on rocks">
+    <figcaption>A penguin meets a fur seal in Antarctica</figcaption>
+  </figure>
+</div>
+{% endblock %}

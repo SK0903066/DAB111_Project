@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <img src="{{ url_for('static', filename='images/adelie.svg') }}" alt="" height="60">
+  <h1>About</h1>
+</div>
+<p class="lead">This project stores penguin measurements in a SQLite database and shows them on this website.</p>
+
+<h2>Data source</h2>
+<div class="tablewrap">
+<table class="about">
+  <tbody>
+    <tr><th>Dataset</th><td>Palmer Penguins</td></tr>
+    <tr><th>Collected by</th><td>Dr. Kristen Gorman and Palmer Station, Antarctica LTER</td></tr>
+    <tr><th>Available from</th><td>Python package <code>palmerpenguins</code> (also on Kaggle)</td></tr>
+    <tr><th>Records</th><td>333 penguins (344 originally; rows with missing values were removed)</td></tr>
+    <tr><th>Years recorded</th><td>2007, 2008 and 2009</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>What is measured</h2>
+<div class="about-pic">
+  <img src="{{ url_for('static', filename='images/measurements.svg') }}" alt="Bill length and bill depth of a penguin" width="420">
+  <p>Bill length is how long the beak is, and bill depth is how thick it is from top to bottom.
+  Flipper length is the length of the wing-like flipper. All of them are measured in millimetres.</p>
+</div>
+
+<h2>Variables</h2>
+<div class="tablewrap">
+<table class="about">
+  <thead>
+    <tr><th>Variable</th><th>Data type</th><th>Definition</th><th>Example</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>id</td><td>Integer</td><td>Unique number given to each record by the database</td><td>1</td></tr>
+    <tr><td>species</td><td>Text</td><td>Penguin species (Adelie, Chinstrap or Gentoo)</td><td>Adelie</td></tr>
+    <tr><td>island</td><td>Text</td><td>Island where the penguin was observed (Biscoe, Dream or Torgersen)</td><td>Torgersen</td></tr>
+    <tr><td>bill_length_mm</td><td>Decimal</td><td>Length of the bill (beak) in millimetres</td><td>39.1</td></tr>
+    <tr><td>bill_depth_mm</td><td>Decimal</td><td>Depth of the bill (beak) in millimetres</td><td>18.7</td></tr>
+    <tr><td>flipper_length_mm</td><td>Integer</td><td>Length of the flipper in millimetres</td><td>181</td></tr>
+    <tr><td>body_mass_g</td><td>Integer</td><td>Body mass in grams</td><td>3,750</td></tr>
+    <tr><td>sex</td><td>Text</td><td>Sex of the penguin (female or male)</td><td>male</td></tr>
+    <tr><td>year</td><td>Integer</td><td>Year of the study when the penguin was recorded</td><td>2007</td></tr>
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Data{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <img src="{{ url_for('static', filename='images/gentoo.svg') }}" alt="" height="60">
+  <h1>Data</h1>
+</div>
+{% if request.args.get('added') %}<p class="msg">Record added.</p>{% endif %}
+<form class="search" method="get" action="{{ url_for('data') }}">
+  <select name="column">
+    {% for key, label in columns.items() %}
+    <option value="{{ key }}" {% if key == column %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" name="value" value="{{ value }}" placeholder="Search value">
+  <button type="submit">Search</button>
+  <a class="btn" href="{{ url_for('data') }}">Show all</a>
+</form>
+<p>{{ rows|length }} record{{ '' if rows|length == 1 else 's' }} shown.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr>
+    <th class="num">ID</th><th>Species</th><th>Island</th>
+    <th class="num">Bill length (mm)</th><th class="num">Bill depth (mm)</th>
+    <th class="num">Flipper length (mm)</th><th class="num">Body mass (g)</th>
+    <th>Sex</th><th class="num">Year</th>
+  </tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td class="num">{{ r['id'] }}</td><td>{{ r['species'] }}</td><td>{{ r['island'] }}</td>
+    <td class="num">{{ r['bill_length_mm'] }}</td><td class="num">{{ r['bill_depth_mm'] }}</td>
+    <td class="num">{{ r['flipper_length_mm'] }}</td><td class="num">{{ '{:,}'.format(r['body_mass_g']) }}</td>
+    <td>{{ r['sex'] }}</td><td class="num">{{ r['year'] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="9">No records found. Try a different value.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
